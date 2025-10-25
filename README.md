@@ -482,97 +482,6 @@ git commit -m "Remove .env from tracking"
 
 ---
 
-## 🐛 Troubleshooting
-
-### Issue: "Firebase initialization failed"
-
-**Cause**: Missing or invalid Firebase service account file
-
-**Solution**:
-```bash
-# Verify file exists
-ls -la careerflowSerKey.json
-
-# Check .env points to correct path
-cat .env | grep GOOGLE_APPLICATION_CREDENTIALS
-
-# Re-download from Firebase Console if needed
-```
-
----
-
-### Issue: "Gemini API calls failing"
-
-**Cause**: Invalid or missing GEMINI_API_KEY
-
-**Solution**:
-```bash
-# Check if key is set
-echo $GEMINI_API_KEY
-
-# Update .env with valid key from
-# https://makersuite.google.com/app/apikey
-```
-
-Server will fallback to heuristic scoring if Gemini fails.
-
----
-
-### Issue: "Port 4000 already in use"
-
-**Solution**:
-```bash
-# Find and kill process on port 4000
-lsof -ti:4000 | xargs kill -9
-
-# Or change port in .env
-PORT=5000
-```
-
----
-
-### Issue: "401 Unauthorized errors"
-
-**Cause**: Invalid or expired Firebase ID token
-
-**Solution**:
-```bash
-# Frontend needs to refresh token
-# Check FIREBASE_AUTH_REQUIRED in .env
-# Set to false for testing without auth (not recommended for production)
-```
-
----
-
-### Issue: "Firestore quota exceeded"
-
-**Solution**:
-- Server automatically switches to mock database
-- Upgrade to Firebase Blaze plan for production
-- Monitor quota usage in Firebase Console
-
----
-
-## 📈 Monitoring & Logs
-
-### Viewing Logs
-
-```bash
-# View logs in real-time
-node index.js | pino-pretty
-
-# Or use tail
-tail -f logs/app.log
-```
-
-### Log Levels
-
-- `info`: Normal operations
-- `warn`: Warnings and fallbacks
-- `error`: Errors requiring attention
-
----
-
 ## 🚀 Production Deployment
 
 ### Prepare for Production
@@ -608,6 +517,6 @@ This project is proprietary software. All rights reserved.
 
 <div align="center">
 
-**Built with ❤️ by the Careerflow Team**
+**Demo build by Ashish Verma**
 
 </div>
