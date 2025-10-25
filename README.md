@@ -451,37 +451,6 @@ careerflow-auto-apply-backend/
 
 ---
 
-## 🔒 Security
-
-### Protected Files (Never Commit These)
-
-✅ **Already in `.gitignore`:**
-- `.env` - Environment variables
-- `careerflowSerKey.json` - Firebase service account key
-- `node_modules/` - Dependencies
-
-### Security Best Practices
-
-1. **Firebase Security Rules**: Configure Firestore security rules in Firebase Console
-2. **API Key Rotation**: Regularly rotate Gemini API keys
-3. **HTTPS Only**: Use HTTPS in production (never HTTP)
-4. **CORS Configuration**: Restrict origins in production
-5. **Token Validation**: All endpoints verify Firebase ID tokens
-6. **Rate Limiting**: Consider adding rate limiting for production
-
-### Checking for Exposed Secrets
-
-```bash
-# Verify .env is not tracked by Git
-git ls-files | grep .env
-
-# Should return nothing. If it returns .env, run:
-git rm --cached .env
-git commit -m "Remove .env from tracking"
-```
-
----
-
 ## 🚀 Production Deployment
 
 ### Prepare for Production
